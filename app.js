@@ -247,4 +247,8 @@ load();
 // Свежие данные при каждом возврате на страницу и раз в час, если она открыта.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 setInterval(load, 36e5);
+// Снимки первого захода загрузились раньше офлайн-режима: как только он включился, сохраняем и их.
+navigator.serviceWorker?.addEventListener('controllerchange', () => {
+  for (const t of document.querySelectorAll('.leaflet-tile')) fetch(t.src, { mode: 'cors' }).catch(() => {});
+});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
