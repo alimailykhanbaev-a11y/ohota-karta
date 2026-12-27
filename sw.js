@@ -29,6 +29,6 @@ async function tile(req) {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
-  if (/arcgisonline|opentopomap|openstreetmap/.test(u.hostname)) e.respondWith(tile(e.request));
+  if (/arcgisonline|eox\.at|opentopomap|openstreetmap/.test(u.hostname)) e.respondWith(tile(e.request));
   else if (u.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(fresh(e.request));
 });

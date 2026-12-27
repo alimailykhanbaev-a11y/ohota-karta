@@ -16,10 +16,22 @@ const link = (href, text, cls = '') => el('a', { href, className: cls, target: '
 const map = L.map('map', { zoomControl: false, preferCanvas: true, minZoom: 5, maxZoom: 19 }).setView([44, 77.3], 7);
 map.attributionControl.setPrefix(false);
 const esri = n => `https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`;
-const tile = (url, maxNativeZoom, attribution) => L.tileLayer(url, { maxNativeZoom, maxZoom: 19, crossOrigin: true, attribution });
+function tile(url, maxNativeZoom, attribution, more) {
+  const l = L.tileLayer(url, { maxNativeZoom, maxZoom: 19, crossOrigin: true, attribution, ...more });
+  // Связь в дороге рвётся: сорвавшуюся картинку просим ещё трижды, с паузой.
+  l.on('tileerror', ({ tile: t }) => {
+    const n = (t.tries || 0) + 1, src = t.src;
+    if (n > 3) return;
+    t.tries = n;
+    setTimeout(() => { if (t.isConnected) { t.src = ''; t.src = src; } }, 2000 * n);
+  });
+  return l;
+}
 const views = [
-  ['Спутник', L.layerGroup([tile(esri('World_Imagery'), 17, 'Снимки © Esri, Maxar, Earthstar Geographics'),
-    tile(esri('Reference/World_Transportation'), 17), tile(esri('Reference/World_Boundaries_and_Places'), 17)])],
+  // Снизу второй спутник от другого поставщика: если Esri не отвечает, местность всё равно видна.
+  ['Спутник', L.layerGroup([tile('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg', 13, 'Sentinel-2 cloudless © EOX (Copernicus 2020)', { zIndex: 1 }),
+    tile(esri('World_Imagery'), 17, '© Esri, Maxar, Earthstar Geographics', { zIndex: 2 }),
+    tile(esri('Reference/World_Transportation'), 17, '', { zIndex: 3, minZoom: 10 }), tile(esri('Reference/World_Boundaries_and_Places'), 17, '', { zIndex: 4 })])],
   ['Рельеф', tile('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', 16, '© OpenStreetMap, SRTM, OpenTopoMap (CC-BY-SA)')],
   ['Схема', tile('https://tile.openstreetmap.org/{z}/{x}/{y}.png', 18, '© OpenStreetMap')],
 ];
