@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Карта охотугодий · Алматинская область</title>
+<meta name="description" content="Границы охотничьих хозяйств Алматинской области на спутниковой карте">
+<meta name="theme-color" content="#14170f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Карта угодий"></div>
+
+<header class="top">
+  <div class="search">
+    <input id="q" type="search" placeholder="Найти угодье" autocomplete="off" aria-label="Найти угодье">
+    <button id="openList" type="button">Список</button>
+  </div>
+  <button id="where" class="where" type="button" hidden></button>
+</header>
+
+<div class="tools">
+  <button id="layer" type="button" aria-label="Сменить вид карты">Спутник</button>
+  <button id="gps" class="gps" type="button">Где я</button>
+</div>
+
+<button id="fresh" class="fresh" type="button">Загружаю…</button>
+
+<section id="sheet" class="sheet" hidden aria-live="polite">
+  <button id="close" class="close" type="button" aria-label="Закрыть">×</button>
+  <div id="body"></div>
+</section>
+
+<noscript>Для карты нужен JavaScript.</noscript>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

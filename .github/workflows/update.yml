@@ -1,0 +1,20 @@
+name: Обновить карту
+on:
+  schedule:
+    - cron: "20 0 * * *"   # каждый день в 05:20 по Казахстану
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update.py
+      - run: |
+          git config user.name "map-bot"
+          git config user.email "map-bot@users.noreply.github.com"
+          git add data/data.json
+          git diff --cached --quiet || (git commit -m "Данные: ежедневная проверка" && git push)
