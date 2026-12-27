@@ -23,7 +23,7 @@ function tile(url, maxNativeZoom, attribution, more) {
     const n = (t.tries || 0) + 1, src = t.src;
     if (n > 3) return;
     t.tries = n;
-    setTimeout(() => { if (t.isConnected) { t.src = ''; t.src = src; } }, 2000 * n);
+    setTimeout(() => { if (t.isConnected) t.src = src; }, 2000 * n);
   });
   return l;
 }
